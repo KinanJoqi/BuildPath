@@ -2,6 +2,20 @@
 
 Wenn der Linter zehn Sekunden länger braucht, wird das Release dann auch zehn Sekunden später fertig? BuildPath liest den Abhängigkeitsgraphen einer Build-Pipeline, berechnet früheste Startzeiten und Puffer und simuliert die Verzögerung eines einzelnen Jobs.
 
+## Runner-Pools und Kapazitätsplanung
+
+Die Pipeline kann auf mehreren Arten von Runnern mit begrenzten Plätzen ausgeführt werden. Der Simulator bestimmt Start, Ende und kapazitätsbedingte Wartezeit jedes Jobs. Ein HTML-Zeitplan zeigt, welche Jobs parallel laufen und wie stark jeder Pool ausgelastet ist.
+
+![Zeitplan des Release-Beispiels](docs/preview.png)
+
+```bash
+node capacity.mjs examples/release.json examples/pools.json
+node capacity.mjs examples/release.json examples/pools.json --html > runner-plan.html
+node --test tests/*.test.mjs
+```
+
+Die unbegrenzte Pipeline liefert eine Vergleichszeit. Bei beschränkten Kapazitäten verwendet der Simulator Abhängigkeitslängen zur Priorisierung und gibt eine mathematische Untergrenze zusätzlich zum gefundenen Plan aus. [Ereignismodell und Interpretation](docs/runner-pools.md)
+
 ## Beispiel
 
 Node.js 18+ genügt. Die Eingabedatei enthält eine kleine Pipeline mit zwei parallelen Zweigen.

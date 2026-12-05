@@ -1,0 +1,66 @@
+[
+  {
+    "id": "sources",
+    "seconds": 3,
+    "needs": []
+  },
+  {
+    "id": "linux",
+    "seconds": 14,
+    "needs": [
+      "sources"
+    ]
+  },
+  {
+    "id": "arm",
+    "seconds": 18,
+    "needs": [
+      "sources"
+    ]
+  },
+  {
+    "id": "lint",
+    "seconds": 6,
+    "needs": [
+      "sources"
+    ]
+  },
+  {
+    "id": "unit",
+    "seconds": 8,
+    "needs": [
+      "linux"
+    ]
+  },
+  {
+    "id": "arm-test",
+    "seconds": 9,
+    "needs": [
+      "arm"
+    ]
+  },
+  {
+    "id": "docs",
+    "seconds": 5,
+    "needs": [
+      "sources"
+    ]
+  },
+  {
+    "id": "integration",
+    "seconds": 14,
+    "needs": [
+      "unit",
+      "arm-test"
+    ]
+  },
+  {
+    "id": "package",
+    "seconds": 5,
+    "needs": [
+      "integration",
+      "lint",
+      "docs"
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "pools": {
+    "linux": 1,
+    "arm": 1
+  },
+  "assignment": {
+    "sources": "linux",
+    "linux": "linux",
+    "arm": "arm",
+    "lint": "linux",
+    "unit": "linux",
+    "arm-test": "arm",
+    "docs": "linux",
+    "integration": "linux",
+    "package": "linux"
+  }
+}
