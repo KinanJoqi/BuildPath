@@ -1,0 +1,7 @@
+[
+  {"id":"checkout","seconds":5,"needs":[]},
+  {"id":"compile","seconds":40,"needs":["checkout"]},
+  {"id":"lint","seconds":10,"needs":["checkout"]},
+  {"id":"test","seconds":25,"needs":["compile"]},
+  {"id":"package","seconds":5,"needs":["test","lint"]}
+]
